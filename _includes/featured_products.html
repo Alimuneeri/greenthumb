@@ -1,0 +1,24 @@
+<section id="featured-products" class="py-16 md:py-24 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Our Featured Products</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            {% comment %}
+                Get up to 8 featured products.
+                If no products are marked as featured, fallback to a random selection of 8 products.
+            {% endcomment %}
+            {% assign featured_products = site.data.products | where: "featured", true | sample: 8 %}
+            {% if featured_products.size == 0 %}
+                {% assign featured_products = site.data.products | sample: 8 %}
+            {% endif %}
+
+            {% for product in featured_products %}
+                {% include product_card.html product=product %}
+            {% endfor %}
+        </div>
+        <div class="text-center mt-12">
+            <a href="/plants/" class="inline-block bg-green-600 text-white py-3 px-8 text-lg font-semibold rounded-full hover:bg-green-700 transition duration-300 shadow-md">
+                View All Plants <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </div>
+</section>

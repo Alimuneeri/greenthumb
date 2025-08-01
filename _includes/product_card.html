@@ -1,0 +1,30 @@
+<div class="product-card bg-white rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition duration-300 flex flex-col"
+    data-title="{{ product.title | slugify }}"
+    data-price="{{ product.price }}"
+    data-type="{{ product.type | default: 'none' }}"
+    data-feature="{{ product.feature | default: 'none' }}"
+    data-location="{{ product.location | default: 'none' }}"
+    data-season="{{ product.season | default: 'none' }}">
+    <a href="{{ site.baseurl }}{{ product.url }}" class="block relative">
+        <img src="{{ site.baseurl }}{{ product.images[0] | default: 'https://placehold.co/600x400/E0E0E0/333333?text=Plant+Image' }}" alt="{{ product.title }}" class="w-full h-56 object-cover">
+        {% if product.offer %}
+        <span class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+            {{ product.offer }}% OFF
+        </span>
+        {% endif %}
+    </a>
+    <div class="p-5 flex flex-col flex-grow">
+        <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-grow">{{ product.title }}</h3>
+        <p class="text-sm text-gray-600 italic mb-3">{{ product.scientific_name }}</p>
+        <div class="flex items-baseline mb-4">
+            <span class="text-2xl font-bold text-green-700 mr-2">₹{{ product.price }}</span>
+            {% if product.original_price %}
+            <span class="text-md text-gray-500 line-through">₹{{ product.original_price }}</span>
+            {% endif %}
+        </div>
+        <!-- Direct to Flipkart Button -->
+        <a href="{{ product.external_link }}" target="_blank" rel="noopener noreferrer" class="inline-block bg-blue-600 text-white py-2 px-5 text-sm font-medium rounded-md hover:bg-blue-700 transition duration-300 text-center">
+            Buy on Flipkart <i class="fas fa-external-link-alt ml-1"></i>
+        </a>
+    </div>
+</div>

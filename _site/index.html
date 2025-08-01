@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenThumb Nursery</title>
+    <meta name="description" content="Your one-stop shop for flowering plants, indoor & outdoor plants, seeds, planters, soil, and gardening accessories. Grow your green dreams with us!">
+
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for Inter font and smooth scrolling */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Ensure all elements have rounded corners by default */
+        * {
+            border-radius: 0.375rem; /* Tailwind's rounded-md */
+        }
+        /* Override for specific elements if needed, or apply more specific classes */
+        .rounded-none { border-radius: 0 !important; }
+        .rounded-sm { border-radius: 0.125rem !important; }
+        .rounded-md { border-radius: 0.375rem !important; }
+        .rounded-lg { border-radius: 0.5rem !important; }
+        .rounded-xl { border-radius: 0.75rem !important; }
+        .rounded-2xl { border-radius: 1rem !important; }
+        .rounded-3xl { border-radius: 1.5rem !important; }
+        .rounded-full { border-radius: 9999px !important; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased leading-normal tracking-wide">
+
+    <!-- This is where the content of individual pages/posts will be injected -->
+    <header class="bg-white shadow-md py-4 sticky top-0 z-50">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+        <!-- Logo/Site Title -->
+        <a href="/" class="text-3xl font-bold text-green-700 flex items-center">
+            <i class="fas fa-leaf text-green-500 mr-2"></i> GreenThumb
+        </a>
+
+        <!-- Main Navigation (Desktop) -->
+        <nav class="hidden md:flex space-x-6">
+            
+            <div class="relative group">
+                <a href="/packs/" class="text-gray-700 hover:text-green-600 transition duration-300 font-medium py-2 px-3 rounded-md flex items-center">
+                    Top Packs
+                    
+                        <i class="fas fa-chevron-down text-xs ml-2 group-hover:rotate-180 transition-transform duration-300"></i>
+                    
+                </a>
+                
+                <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform scale-95 group-hover:scale-100 origin-top">
+                    
+                    <a href="/packs/#beginner" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Beginner Packs
+                    </a>
+                    
+                    <a href="/packs/#flowering" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Flowering Packs
+                    </a>
+                    
+                </div>
+                
+            </div>
+            
+            <div class="relative group">
+                <a href="/plants/" class="text-gray-700 hover:text-green-600 transition duration-300 font-medium py-2 px-3 rounded-md flex items-center">
+                    Plants by Feature
+                    
+                        <i class="fas fa-chevron-down text-xs ml-2 group-hover:rotate-180 transition-transform duration-300"></i>
+                    
+                </a>
+                
+                <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform scale-95 group-hover:scale-100 origin-top">
+                    
+                    <a href="/plants/?feature=air-purifying" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Air Purifying
+                    </a>
+                    
+                    <a href="/plants/?feature=low-maintenance" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Low Maintenance
+                    </a>
+                    
+                    <a href="/plants/?feature=pet-friendly" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Pet Friendly
+                    </a>
+                    
+                </div>
+                
+            </div>
+            
+            <div class="relative group">
+                <a href="/plants/" class="text-gray-700 hover:text-green-600 transition duration-300 font-medium py-2 px-3 rounded-md flex items-center">
+                    Plants by Type
+                    
+                        <i class="fas fa-chevron-down text-xs ml-2 group-hover:rotate-180 transition-transform duration-300"></i>
+                    
+                </a>
+                
+                <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform scale-95 group-hover:scale-100 origin-top">
+                    
+                    <a href="/plants/?type=flowering" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Flowering Plants
+                    </a>
+                    
+                    <a href="/plants/?type=foliage" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Foliage Plants
+                    </a>
+                    
+                    <a href="/plants/?type=succulents" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Succulents
+                    </a>
+                    
+                </div>
+                
+            </div>
+            
+            <div class="relative group">
+                <a href="/plants/" class="text-gray-700 hover:text-green-600 transition duration-300 font-medium py-2 px-3 rounded-md flex items-center">
+                    Plants by Location
+                    
+                        <i class="fas fa-chevron-down text-xs ml-2 group-hover:rotate-180 transition-transform duration-300"></i>
+                    
+                </a>
+                
+                <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform scale-95 group-hover:scale-100 origin-top">
+                    
+                    <a href="/plants/?location=indoor" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Indoor Plants
+                    </a>
+                    
+                    <a href="/plants/?location=outdoor" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Outdoor Plants
+                    </a>
+                    
+                    <a href="/plants/?location=balcony" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Balcony Plants
+                    </a>
+                    
+                </div>
+                
+            </div>
+            
+            <div class="relative group">
+                <a href="/seeds/" class="text-gray-700 hover:text-green-600 transition duration-300 font-medium py-2 px-3 rounded-md flex items-center">
+                    Seeds
+                    
+                        <i class="fas fa-chevron-down text-xs ml-2 group-hover:rotate-180 transition-transform duration-300"></i>
+                    
+                </a>
+                
+                <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform scale-95 group-hover:scale-100 origin-top">
+                    
+                    <a href="/seeds/?type=flower" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Flower Seeds
+                    </a>
+                    
+                    <a href="/seeds/?type=vegetable" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Vegetable Seeds
+                    </a>
+                    
+                </div>
+                
+            </div>
+            
+            <div class="relative group">
+                <a href="/planters/" class="text-gray-700 hover:text-green-600 transition duration-300 font-medium py-2 px-3 rounded-md flex items-center">
+                    Planters
+                    
+                        <i class="fas fa-chevron-down text-xs ml-2 group-hover:rotate-180 transition-transform duration-300"></i>
+                    
+                </a>
+                
+                <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform scale-95 group-hover:scale-100 origin-top">
+                    
+                    <a href="/planters/?type=ceramic" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Ceramic Planters
+                    </a>
+                    
+                    <a href="/planters/?type=plastic" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Plastic Planters
+                    </a>
+                    
+                </div>
+                
+            </div>
+            
+            <div class="relative group">
+                <a href="/soil-fertilizer/" class="text-gray-700 hover:text-green-600 transition duration-300 font-medium py-2 px-3 rounded-md flex items-center">
+                    Soil & Fertilizer
+                    
+                        <i class="fas fa-chevron-down text-xs ml-2 group-hover:rotate-180 transition-transform duration-300"></i>
+                    
+                </a>
+                
+                <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform scale-95 group-hover:scale-100 origin-top">
+                    
+                    <a href="/soil-fertilizer/?type=potting-mix" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Potting Mix
+                    </a>
+                    
+                    <a href="/soil-fertilizer/?type=organic-fertilizer" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Organic Fertilizer
+                    </a>
+                    
+                </div>
+                
+            </div>
+            
+            <div class="relative group">
+                <a href="/accessories/" class="text-gray-700 hover:text-green-600 transition duration-300 font-medium py-2 px-3 rounded-md flex items-center">
+                    Accessories
+                    
+                        <i class="fas fa-chevron-down text-xs ml-2 group-hover:rotate-180 transition-transform duration-300"></i>
+                    
+                </a>
+                
+                <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform scale-95 group-hover:scale-100 origin-top">
+                    
+                    <a href="/accessories/?type=gardening-tools" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Gardening Tools
+                    </a>
+                    
+                    <a href="/accessories/?type=pebbles-stones" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                        Pebbles & Stones
+                    </a>
+                    
+                </div>
+                
+            </div>
+            
+        </nav>
+
+        <!-- Utility Icons (Search, User - Cart removed) -->
+        <div class="flex items-center space-x-4">
+            <!-- Search Icon/Bar -->
+            <div class="relative">
+                <button id="search-button" class="text-gray-600 hover:text-green-600 focus:outline-none p-2">
+                    <i class="fas fa-search text-xl"></i>
+                </button>
+                <!-- Search Overlay (Hidden by default) -->
+                <div id="search-overlay" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-[100] hidden">
+                    <div class="bg-white p-8 rounded-lg shadow-xl w-11/12 md:w-1/2 relative">
+                        <button id="close-search" class="absolute top-4 right-4 text-gray-600 hover:text-gray-900 text-2xl focus:outline-none">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Search Our Products</h3>
+                        <input type="text" placeholder="Search for plants, seeds, accessories..." class="w-full p-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 text-lg">
+                        <p class="text-sm text-gray-500 mt-4 text-center">
+                            (Note: This is a static search bar. For functional search, you'd need a JavaScript solution like Lunr.js or a third-party service.)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Account/Login Panel (Static) -->
+
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-green-600 focus:outline-none p-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu (Hidden by default, toggled by JS) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white px-4 pt-2 pb-4 space-y-2 border-t border-gray-200">
+        
+            <a href="/packs/" class="block text-gray-700 hover:text-green-600 transition duration-300 py-2 px-3 rounded-md font-medium">
+                Top Packs
+            </a>
+            
+                <div class="ml-4 space-y-1">
+                    
+                        <a href="/packs/#beginner" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Beginner Packs
+                        </a>
+                    
+                        <a href="/packs/#flowering" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Flowering Packs
+                        </a>
+                    
+                </div>
+            
+        
+            <a href="/plants/" class="block text-gray-700 hover:text-green-600 transition duration-300 py-2 px-3 rounded-md font-medium">
+                Plants by Feature
+            </a>
+            
+                <div class="ml-4 space-y-1">
+                    
+                        <a href="/plants/?feature=air-purifying" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Air Purifying
+                        </a>
+                    
+                        <a href="/plants/?feature=low-maintenance" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Low Maintenance
+                        </a>
+                    
+                        <a href="/plants/?feature=pet-friendly" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Pet Friendly
+                        </a>
+                    
+                </div>
+            
+        
+            <a href="/plants/" class="block text-gray-700 hover:text-green-600 transition duration-300 py-2 px-3 rounded-md font-medium">
+                Plants by Type
+            </a>
+            
+                <div class="ml-4 space-y-1">
+                    
+                        <a href="/plants/?type=flowering" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Flowering Plants
+                        </a>
+                    
+                        <a href="/plants/?type=foliage" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Foliage Plants
+                        </a>
+                    
+                        <a href="/plants/?type=succulents" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Succulents
+                        </a>
+                    
+                </div>
+            
+        
+            <a href="/plants/" class="block text-gray-700 hover:text-green-600 transition duration-300 py-2 px-3 rounded-md font-medium">
+                Plants by Location
+            </a>
+            
+                <div class="ml-4 space-y-1">
+                    
+                        <a href="/plants/?location=indoor" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Indoor Plants
+                        </a>
+                    
+                        <a href="/plants/?location=outdoor" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Outdoor Plants
+                        </a>
+                    
+                        <a href="/plants/?location=balcony" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Balcony Plants
+                        </a>
+                    
+                </div>
+            
+        
+            <a href="/seeds/" class="block text-gray-700 hover:text-green-600 transition duration-300 py-2 px-3 rounded-md font-medium">
+                Seeds
+            </a>
+            
+                <div class="ml-4 space-y-1">
+                    
+                        <a href="/seeds/?type=flower" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Flower Seeds
+                        </a>
+                    
+                        <a href="/seeds/?type=vegetable" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Vegetable Seeds
+                        </a>
+                    
+                </div>
+            
+        
+            <a href="/planters/" class="block text-gray-700 hover:text-green-600 transition duration-300 py-2 px-3 rounded-md font-medium">
+                Planters
+            </a>
+            
+                <div class="ml-4 space-y-1">
+                    
+                        <a href="/planters/?type=ceramic" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Ceramic Planters
+                        </a>
+                    
+                        <a href="/planters/?type=plastic" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Plastic Planters
+                        </a>
+                    
+                </div>
+            
+        
+            <a href="/soil-fertilizer/" class="block text-gray-700 hover:text-green-600 transition duration-300 py-2 px-3 rounded-md font-medium">
+                Soil & Fertilizer
+            </a>
+            
+                <div class="ml-4 space-y-1">
+                    
+                        <a href="/soil-fertilizer/?type=potting-mix" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Potting Mix
+                        </a>
+                    
+                        <a href="/soil-fertilizer/?type=organic-fertilizer" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Organic Fertilizer
+                        </a>
+                    
+                </div>
+            
+        
+            <a href="/accessories/" class="block text-gray-700 hover:text-green-600 transition duration-300 py-2 px-3 rounded-md font-medium">
+                Accessories
+            </a>
+            
+                <div class="ml-4 space-y-1">
+                    
+                        <a href="/accessories/?type=gardening-tools" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Gardening Tools
+                        </a>
+                    
+                        <a href="/accessories/?type=pebbles-stones" class="block px-4 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-green-600 rounded-md">
+                            Pebbles & Stones
+                        </a>
+                    
+                </div>
+            
+        
+        <div class="pt-4 border-t border-gray-200 mt-4 space-y-2">
+            <a href="#" class="block text-gray-700 hover:text-green-600 transition duration-300 py-2 px-3 rounded-md font-medium">My Account</a>
+            <!-- Cart link removed -->
+        </div>
+    </div>
+</header>
+
+<!-- JavaScript for Mobile Menu and Search Toggle -->
+<script src="/assets/js/main.js"></script>
+
+
+<main>
+    <!-- Hero Banner for Seasonal Promotions -->
+    <section id="hero-carousel" class="relative overflow-hidden flex items-center justify-center min-h-screen">
+    <div id="carousel-container" class="relative w-full h-full flex transition-transform duration-700 ease-in-out">
+        
+        <div class="carousel-slide flex-none w-full min-h-screen relative bg-gradient-to-r from-green-600 to-emerald-700 text-white py-20 md:py-32 flex items-center justify-center">
+            <!-- Background image for each slide -->
+            <img src="/assets/images/banners/spring-banner.jpg" alt="Spring Blooms Are Here!" class="absolute inset-0 w-full h-full object-cover opacity-30">
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4 drop-shadow-lg">
+                    Spring Blooms Are Here!
+                </h1>
+                <p class="text-xl md:text-2xl font-light mb-8 opacity-90">
+                    Discover our vibrant collection of seasonal flowering plants.
+                </p>
+                <a href="/plants/?feature=flowering" class="inline-block bg-white text-green-700 hover:bg-green-100 font-semibold py-3 px-8 text-lg rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                    Shop Now <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="carousel-slide flex-none w-full min-h-screen relative bg-gradient-to-r from-green-600 to-emerald-700 text-white py-20 md:py-32 flex items-center justify-center">
+            <!-- Background image for each slide -->
+            <img src="/assets/images/banners/indoor-plants-banner.jpg" alt="Transform Your Indoors" class="absolute inset-0 w-full h-full object-cover opacity-30">
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4 drop-shadow-lg">
+                    Transform Your Indoors
+                </h1>
+                <p class="text-xl md:text-2xl font-light mb-8 opacity-90">
+                    Explore our curated selection of beautiful indoor plants.
+                </p>
+                <a href="/plants/?location=indoor" class="inline-block bg-white text-green-700 hover:bg-green-100 font-semibold py-3 px-8 text-lg rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                    Shop Indoor Plants <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="carousel-slide flex-none w-full min-h-screen relative bg-gradient-to-r from-green-600 to-emerald-700 text-white py-20 md:py-32 flex items-center justify-center">
+            <!-- Background image for each slide -->
+            <img src="/assets/images/banners/seeds-banner.jpg" alt="Grow Your Own Veggies!" class="absolute inset-0 w-full h-full object-cover opacity-30">
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4 drop-shadow-lg">
+                    Grow Your Own Veggies!
+                </h1>
+                <p class="text-xl md:text-2xl font-light mb-8 opacity-90">
+                    Fresh seeds and organic fertilizers for a bountiful harvest.
+                </p>
+                <a href="/seeds/" class="inline-block bg-white text-green-700 hover:bg-green-100 font-semibold py-3 px-8 text-lg rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                    Shop Seeds & Soil <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Carousel Navigation Dots -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20" id="carousel-dots">
+        
+        <button class="w-3 h-3 bg-white rounded-full opacity-50 hover:opacity-100 transition-opacity duration-300" data-slide-to="0"></button>
+        
+        <button class="w-3 h-3 bg-white rounded-full opacity-50 hover:opacity-100 transition-opacity duration-300" data-slide-to="1"></button>
+        
+        <button class="w-3 h-3 bg-white rounded-full opacity-50 hover:opacity-100 transition-opacity duration-300" data-slide-to="2"></button>
+        
+    </div>
+
+    <!-- Carousel Navigation Arrows -->
+    <button class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white p-3 rounded-full shadow-lg opacity-70 hover:opacity-100 transition-opacity duration-300 z-20" id="carousel-prev">
+        <i class="fas fa-chevron-left text-gray-700"></i>
+    </button>
+    <button class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white p-3 rounded-full shadow-lg opacity-70 hover:opacity-100 transition-opacity duration-300 z-20" id="carousel-next">
+        <i class="fas fa-chevron-right text-gray-700"></i>
+    </button>
+</section>
+
+
+    <!-- Quick-Link Cards to Trending Packs -->
+    <section id="quick-links" class="py-16 md:py-24 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Trending Packs & Quick Links</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <a href="/plants/?feature=air-purifying" class="block bg-white rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition duration-300 group">
+                <img src="/assets/images/quick-links/air-purifying.jpg" alt="Air Purifying Plants" class="w-full h-48 object-cover group-hover:opacity-80 transition-opacity duration-300">
+                <div class="p-5 text-center">
+                    <h3 class="text-xl font-semibold text-gray-900 group-hover:text-green-700 transition duration-300">Air Purifying Plants</h3>
+                </div>
+            </a>
+            
+            <a href="/plants/?feature=low-maintenance" class="block bg-white rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition duration-300 group">
+                <img src="/assets/images/quick-links/low-maintenance.jpg" alt="Low Maintenance Plants" class="w-full h-48 object-cover group-hover:opacity-80 transition-opacity duration-300">
+                <div class="p-5 text-center">
+                    <h3 class="text-xl font-semibold text-gray-900 group-hover:text-green-700 transition duration-300">Low Maintenance Plants</h3>
+                </div>
+            </a>
+            
+            <a href="/packs/?type=flowering" class="block bg-white rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition duration-300 group">
+                <img src="/assets/images/quick-links/flowering-packs.jpg" alt="Flowering Plant Packs" class="w-full h-48 object-cover group-hover:opacity-80 transition-opacity duration-300">
+                <div class="p-5 text-center">
+                    <h3 class="text-xl font-semibold text-gray-900 group-hover:text-green-700 transition duration-300">Flowering Plant Packs</h3>
+                </div>
+            </a>
+            
+            <a href="/accessories/?type=indoor-essentials" class="block bg-white rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition duration-300 group">
+                <img src="/assets/images/quick-links/indoor-essentials.jpg" alt="Indoor Plant Essentials" class="w-full h-48 object-cover group-hover:opacity-80 transition-opacity duration-300">
+                <div class="p-5 text-center">
+                    <h3 class="text-xl font-semibold text-gray-900 group-hover:text-green-700 transition duration-300">Indoor Plant Essentials</h3>
+                </div>
+            </a>
+            
+        </div>
+    </div>
+</section>
+
+    <!-- Featured Products Section -->
+    <section id="featured-products" class="py-16 md:py-24 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Our Featured Products</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            
+            
+            
+
+            
+                <div class="product-card bg-white rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition duration-300 flex flex-col"
+    data-title="rose-plant-red"
+    data-price="599"
+    data-type="flowering"
+    data-feature="fragrant"
+    data-location="outdoor"
+    data-season="spring">
+    <a href="" class="block relative">
+        <img src="/assets/images/products/rose-plant-1.jpg" alt="Rose Plant (Red)" class="w-full h-56 object-cover">
+        
+    </a>
+    <div class="p-5 flex flex-col flex-grow">
+        <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-grow">Rose Plant (Red)</h3>
+        <p class="text-sm text-gray-600 italic mb-3">Rosa 'Red'</p>
+        <div class="flex items-baseline mb-4">
+            <span class="text-2xl font-bold text-green-700 mr-2">₹599</span>
+            
+        </div>
+        <!-- Direct to Flipkart Button -->
+        <a href="https://www.flipkart.com/red-rose-plant" target="_blank" rel="noopener noreferrer" class="inline-block bg-blue-600 text-white py-2 px-5 text-sm font-medium rounded-md hover:bg-blue-700 transition duration-300 text-center">
+            Buy on Flipkart <i class="fas fa-external-link-alt ml-1"></i>
+        </a>
+    </div>
+</div>
+            
+                <div class="product-card bg-white rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition duration-300 flex flex-col"
+    data-title="terracotta-planter-medium"
+    data-price="249"
+    data-type="ceramic"
+    data-feature="drainage"
+    data-location="all"
+    data-season="all">
+    <a href="" class="block relative">
+        <img src="/assets/images/products/terracotta-planter-1.jpg" alt="Terracotta Planter (Medium)" class="w-full h-56 object-cover">
+        
+    </a>
+    <div class="p-5 flex flex-col flex-grow">
+        <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-grow">Terracotta Planter (Medium)</h3>
+        <p class="text-sm text-gray-600 italic mb-3"></p>
+        <div class="flex items-baseline mb-4">
+            <span class="text-2xl font-bold text-green-700 mr-2">₹249</span>
+            
+        </div>
+        <!-- Direct to Flipkart Button -->
+        <a href="https://www.flipkart.com/terracotta-planter" target="_blank" rel="noopener noreferrer" class="inline-block bg-blue-600 text-white py-2 px-5 text-sm font-medium rounded-md hover:bg-blue-700 transition duration-300 text-center">
+            Buy on Flipkart <i class="fas fa-external-link-alt ml-1"></i>
+        </a>
+    </div>
+</div>
+            
+                <div class="product-card bg-white rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition duration-300 flex flex-col"
+    data-title="snake-plant"
+    data-price="349"
+    data-type="foliage"
+    data-feature="low-maintenance"
+    data-location="indoor"
+    data-season="all">
+    <a href="" class="block relative">
+        <img src="/assets/images/products/snake-plant-1.jpg" alt="Snake Plant" class="w-full h-56 object-cover">
+        
+        <span class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+            22% OFF
+        </span>
+        
+    </a>
+    <div class="p-5 flex flex-col flex-grow">
+        <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-grow">Snake Plant</h3>
+        <p class="text-sm text-gray-600 italic mb-3">Sansevieria trifasciata</p>
+        <div class="flex items-baseline mb-4">
+            <span class="text-2xl font-bold text-green-700 mr-2">₹349</span>
+            
+            <span class="text-md text-gray-500 line-through">₹450</span>
+            
+        </div>
+        <!-- Direct to Flipkart Button -->
+        <a href="https://www.flipkart.com/snake-plant" target="_blank" rel="noopener noreferrer" class="inline-block bg-blue-600 text-white py-2 px-5 text-sm font-medium rounded-md hover:bg-blue-700 transition duration-300 text-center">
+            Buy on Flipkart <i class="fas fa-external-link-alt ml-1"></i>
+        </a>
+    </div>
+</div>
+            
+                <div class="product-card bg-white rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition duration-300 flex flex-col"
+    data-title="peace-lily"
+    data-price="499"
+    data-type="flowering"
+    data-feature="air-purifying"
+    data-location="indoor"
+    data-season="all">
+    <a href="" class="block relative">
+        <img src="/assets/images/products/peace-lily-1.jpg" alt="Peace Lily" class="w-full h-56 object-cover">
+        
+        <span class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+            17% OFF
+        </span>
+        
+    </a>
+    <div class="p-5 flex flex-col flex-grow">
+        <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-grow">Peace Lily</h3>
+        <p class="text-sm text-gray-600 italic mb-3">Spathiphyllum wallisii</p>
+        <div class="flex items-baseline mb-4">
+            <span class="text-2xl font-bold text-green-700 mr-2">₹499</span>
+            
+            <span class="text-md text-gray-500 line-through">₹600</span>
+            
+        </div>
+        <!-- Direct to Flipkart Button -->
+        <a href="https://www.flipkart.com/peace-lily" target="_blank" rel="noopener noreferrer" class="inline-block bg-blue-600 text-white py-2 px-5 text-sm font-medium rounded-md hover:bg-blue-700 transition duration-300 text-center">
+            Buy on Flipkart <i class="fas fa-external-link-alt ml-1"></i>
+        </a>
+    </div>
+</div>
+            
+        </div>
+        <div class="text-center mt-12">
+            <a href="/plants/" class="inline-block bg-green-600 text-white py-3 px-8 text-lg font-semibold rounded-full hover:bg-green-700 transition duration-300 shadow-md">
+                View All Plants <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+    <!-- Testimonials Slider -->
+    <section id="testimonials" class="py-16 md:py-24 bg-gray-100">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">What Our Customers Say</h2>
+        <!-- Testimonials Container (can be used for a JS slider) -->
+        <div class="relative overflow-hidden">
+            <div class="flex transition-transform duration-500 ease-in-out" id="testimonials-carousel">
+                
+                <div class="flex-none w-full p-6 bg-white rounded-lg shadow-lg text-center md:flex md:items-center md:text-left md:space-x-6 mx-4">
+                    <div class="md:w-1/4 flex justify-center mb-4 md:mb-0">
+                        <img src="https://placehold.co/100x100/C0E0F0/333333?text=PS" alt="Priya Sharma" class="w-24 h-24 object-cover rounded-full shadow-md border-2 border-green-300">
+                    </div>
+                    <div class="md:w-3/4">
+                        <p class="text-xl italic text-gray-700 mb-4">"Absolutely thrilled with my new Peace Lily! It arrived in perfect condition and is thriving. GreenThumb Nursery is my new go-to for plants."</p>
+                        <p class="font-semibold text-gray-900 text-lg">Priya Sharma</p>
+                        <p class="text-sm text-gray-600">Mumbai, India</p>
+                    </div>
+                </div>
+                
+                <div class="flex-none w-full p-6 bg-white rounded-lg shadow-lg text-center md:flex md:items-center md:text-left md:space-x-6 mx-4">
+                    <div class="md:w-1/4 flex justify-center mb-4 md:mb-0">
+                        <img src="https://placehold.co/100x100/C0E0F0/333333?text=RV" alt="Rahul Verma" class="w-24 h-24 object-cover rounded-full shadow-md border-2 border-green-300">
+                    </div>
+                    <div class="md:w-3/4">
+                        <p class="text-xl italic text-gray-700 mb-4">"The organic potting mix made a huge difference to my balcony garden. My plants have never looked healthier. Highly recommend their products!"</p>
+                        <p class="font-semibold text-gray-900 text-lg">Rahul Verma</p>
+                        <p class="text-sm text-gray-600">Bengaluru, India</p>
+                    </div>
+                </div>
+                
+                <div class="flex-none w-full p-6 bg-white rounded-lg shadow-lg text-center md:flex md:items-center md:text-left md:space-x-6 mx-4">
+                    <div class="md:w-1/4 flex justify-center mb-4 md:mb-0">
+                        <img src="https://placehold.co/100x100/C0E0F0/333333?text=AS" alt="Anjali Singh" class="w-24 h-24 object-cover rounded-full shadow-md border-2 border-green-300">
+                    </div>
+                    <div class="md:w-3/4">
+                        <p class="text-xl italic text-gray-700 mb-4">"Fantastic selection of seeds and accessories. The gardening gloves are surprisingly comfortable and durable. Great quality overall."</p>
+                        <p class="font-semibold text-gray-900 text-lg">Anjali Singh</p>
+                        <p class="text-sm text-gray-600">Delhi, India</p>
+                    </div>
+                </div>
+                
+                <div class="flex-none w-full p-6 bg-white rounded-lg shadow-lg text-center md:flex md:items-center md:text-left md:space-x-6 mx-4">
+                    <div class="md:w-1/4 flex justify-center mb-4 md:mb-0">
+                        <img src="https://placehold.co/100x100/C0E0F0/333333?text=VK" alt="Vikram Kumar" class="w-24 h-24 object-cover rounded-full shadow-md border-2 border-green-300">
+                    </div>
+                    <div class="md:w-3/4">
+                        <p class="text-xl italic text-gray-700 mb-4">"My Snake Plant from GreenThumb Nursery is flourishing! It's so easy to care for, just as described. Excellent service and healthy plants."</p>
+                        <p class="font-semibold text-gray-900 text-lg">Vikram Kumar</p>
+                        <p class="text-sm text-gray-600">Hyderabad, India</p>
+                    </div>
+                </div>
+                
+                <div class="flex-none w-full p-6 bg-white rounded-lg shadow-lg text-center md:flex md:items-center md:text-left md:space-x-6 mx-4">
+                    <div class="md:w-1/4 flex justify-center mb-4 md:mb-0">
+                        <img src="https://placehold.co/100x100/C0E0F0/333333?text=DR" alt="Deepa Reddy" class="w-24 h-24 object-cover rounded-full shadow-md border-2 border-green-300">
+                    </div>
+                    <div class="md:w-3/4">
+                        <p class="text-xl italic text-gray-700 mb-4">"The terracotta planter is beautiful and exactly what I needed. It adds a lovely touch to my living room. Fast delivery too!"</p>
+                        <p class="font-semibold text-gray-900 text-lg">Deepa Reddy</p>
+                        <p class="text-sm text-gray-600">Chennai, India</p>
+                    </div>
+                </div>
+                
+            </div>
+            <!-- Navigation Arrows (for JS slider implementation) -->
+            <!--
+            <button class="absolute left-0 top-1/2 -translate-y-1/2 bg-white p-3 rounded-full shadow-lg hover:bg-gray-100 transition duration-300 hidden md:block">
+                <i class="fas fa-chevron-left text-gray-700"></i>
+            </button>
+            <button class="absolute right-0 top-1/2 -translate-y-1/2 bg-white p-3 rounded-full shadow-lg hover:bg-gray-100 transition duration-300 hidden md:block">
+                <i class="fas fa-chevron-right text-gray-700"></i>
+            </button>
+            -->
+        </div>
+        <p class="text-center text-sm text-gray-600 mt-8">
+            (Note: This section displays testimonials statically. For a functional slider, you would integrate a JavaScript library.)
+            <a href="/reviews/" class="text-blue-600 hover:underline ml-2">Read All Reviews</a>
+        </p>
+    </div>
+</section>
+
+
+    <!-- Blog Highlights -->
+    <section id="blog-highlights" class="py-16 md:py-24 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Latest from Our Blog</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            
+            
+            <div class="bg-gray-50 rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition duration-300">
+                <img src="/assets/images/blog/air-purifying-plants.jpg" alt="Top 3 Air-Purifying Plants for Your Home" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3">Top 3 Air-Purifying Plants for Your Home</h3>
+                    <p class="text-sm text-gray-600 mb-4">January 15, 2023</p>
+                    <p class="text-gray-700 mb-4">Improve your indoor air quality with these amazing plants. Discover the best options that not only look great but also clean your air...</p>
+                    <a href="/blog/2023-01-15-top-air-purifying-plants/" class="inline-block text-green-600 hover:underline font-medium">Read More <i class="fas fa-arrow-right text-sm ml-1"></i></a>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition duration-300">
+                <img src="/assets/images/blog/peace-lily-care.jpg" alt="5 Easy Steps to Care for Your Peace Lily" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3">5 Easy Steps to Care for Your Peace Lily</h3>
+                    <p class="text-sm text-gray-600 mb-4">January 01, 2023</p>
+                    <p class="text-gray-700 mb-4">Peace Lilies are beautiful and relatively easy to care for. Follow these five simple steps to keep your plant healthy and blooming...</p>
+                    <a href="/blog/2023-01-01-sample-plant-care-guide/" class="inline-block text-green-600 hover:underline font-medium">Read More <i class="fas fa-arrow-right text-sm ml-1"></i></a>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition duration-300">
+                <img src="/assets/images/blog/herb-garden.jpg" alt="Beginner's Guide to Starting a Herb Garden" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3">Beginner's Guide to Starting a Herb Garden</h3>
+                    <p class="text-sm text-gray-600 mb-4">February 01, 2023</p>
+                    <p class="text-gray-700 mb-4">Dreaming of fresh herbs for your kitchen? Our beginner's guide covers everything you need to know to start your very own herb garden...</p>
+                    <a href="/blog/2023-02-01-beginners-herb-garden/" class="inline-block text-green-600 hover:underline font-medium">Read More <i class="fas fa-arrow-right text-sm ml-1"></i></a>
+                </div>
+            </div>
+            
+        </div>
+        <div class="text-center mt-12">
+            <a href="/blog/" class="inline-block bg-blue-500 text-white py-3 px-8 text-lg font-semibold rounded-full hover:bg-blue-600 transition duration-300 shadow-md">
+                View All Blog Posts <i class="fas fa-book-open ml-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <!-- About Us -->
+        <div>
+            <h3 class="text-xl font-bold mb-4 text-green-400">GreenThumb Nursery</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+                Your trusted source for healthy plants and gardening essentials. We bring nature closer to you.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+            <h3 class="text-xl font-bold mb-4 text-green-400">Quick Links</h3>
+            <ul class="space-y-2">
+                <li><a href="/about/" class="text-gray-400 hover:text-white transition duration-300 text-sm">About Us</a></li>
+                <li><a href="/contact/" class="text-gray-400 hover:text-white transition duration-300 text-sm">Contact Us</a></li>
+                <li><a href="/faq/" class="text-gray-400 hover:text-white transition duration-300 text-sm">FAQ</a></li>
+                <li><a href="/reviews/" class="text-gray-400 hover:text-white transition duration-300 text-sm">Customer Reviews</a></li>
+                <li><a href="/blog/" class="text-gray-400 hover:text-white transition duration-300 text-sm">Blog</a></li>
+            </ul>
+        </div>
+
+        <!-- Categories -->
+        <div>
+            <h3 class="text-xl font-bold mb-4 text-green-400">Categories</h3>
+            <ul class="space-y-2">
+                
+                <li><a href="/packs/" class="text-gray-400 hover:text-white transition duration-300 text-sm">Top Packs</a></li>
+                
+                <li><a href="/plants/" class="text-gray-400 hover:text-white transition duration-300 text-sm">Plants by Feature</a></li>
+                
+                <li><a href="/plants/" class="text-gray-400 hover:text-white transition duration-300 text-sm">Plants by Type</a></li>
+                
+                <li><a href="/plants/" class="text-gray-400 hover:text-white transition duration-300 text-sm">Plants by Location</a></li>
+                
+                <li><a href="/seeds/" class="text-gray-400 hover:text-white transition duration-300 text-sm">Seeds</a></li>
+                
+            </ul>
+        </div>
+
+        <!-- Contact & Social -->
+        <div>
+            <h3 class="text-xl font-bold mb-4 text-green-400">Connect With Us</h3>
+            <p class="text-gray-400 text-sm mb-4">Email: <a href="mailto:info@greenthumbnursery.com" class="hover:underline">info@greenthumbnursery.com</a></p>
+            <p class="text-gray-400 text-sm mb-4">WhatsApp: <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="hover:underline">+919876543210</a></p>
+            <div class="flex space-x-4 mt-4">
+                
+                <a href="https://facebook.com/greenthumbnursery" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition duration-300 text-2xl"><i class="fab fa-facebook-square"></i></a>
+                
+                
+                <a href="https://twitter.com/greenthumb_co" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition duration-300 text-2xl"><i class="fab fa-twitter-square"></i></a>
+                
+                
+                <a href="https://instagram.com/greenthumb_nursery" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition duration-300 text-2xl"><i class="fab fa-instagram-square"></i></a>
+                
+            </div>
+        </div>
+    </div>
+    <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500 text-sm">
+        &copy; 2025 GreenThumb Nursery. All rights reserved.
+    </div>
+</footer>
+
+
+
+</body>
+</html>

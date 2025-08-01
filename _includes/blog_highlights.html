@@ -1,0 +1,25 @@
+<section id="blog-highlights" class="py-16 md:py-24 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Latest from Our Blog</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% comment %} Get 3 random blog posts from the _data/blog_posts.yml {% endcomment %}
+            {% assign recent_posts = site.data.blog_posts | sample: 3 %}
+            {% for post in recent_posts %}
+            <div class="bg-gray-50 rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition duration-300">
+                <img src="{{ site.baseurl }}{{ post.image | default: 'https://placehold.co/600x400/D0F0C0/333333?text=Blog+Image' }}" alt="{{ post.title }}" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3">{{ post.title }}</h3>
+                    <p class="text-sm text-gray-600 mb-4">{{ post.date | date: "%B %d, %Y" }}</p>
+                    <p class="text-gray-700 mb-4">{{ post.excerpt | truncatewords: 25 }}</p>
+                    <a href="{{ site.baseurl }}{{ post.url }}" class="inline-block text-green-600 hover:underline font-medium">Read More <i class="fas fa-arrow-right text-sm ml-1"></i></a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-12">
+            <a href="/blog/" class="inline-block bg-blue-500 text-white py-3 px-8 text-lg font-semibold rounded-full hover:bg-blue-600 transition duration-300 shadow-md">
+                View All Blog Posts <i class="fas fa-book-open ml-2"></i>
+            </a>
+        </div>
+    </div>
+</section>

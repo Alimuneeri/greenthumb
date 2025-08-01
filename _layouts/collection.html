@@ -1,0 +1,95 @@
+---
+layout: default
+---
+
+{% include header.html %}
+
+<main class="container mx-auto px-4 py-16 md:py-24">
+    <h1 class="text-5xl font-extrabold text-center text-gray-900 mb-12">{{ page.title }}</h1>
+
+    <!-- Filtering & Sorting Section -->
+    <div class="bg-white p-6 rounded-lg shadow-md mb-12 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 md:space-x-8">
+        <div class="flex flex-wrap gap-4 items-center">
+            <span class="font-semibold text-gray-700">Filter By:</span>
+            <select id="filter-type" class="form-select border border-gray-300 rounded-md p-2 focus:ring-green-500 focus:border-green-500">
+                <option value="">All Types</option>
+                <option value="flowering">Flowering</option>
+                <option value="foliage">Foliage</option>
+                <option value="succulent">Succulent</option>
+                <option value="herb">Herb</option>
+                <option value="ceramic">Ceramic</option>
+                <option value="plastic">Plastic</option>
+                <option value="potting-mix">Potting Mix</option>
+                <option value="organic-fertilizer">Organic Fertilizer</option>
+                <option value="gardening-tools">Gardening Tools</option>
+                <option value="pebbles-stones">Pebbles & Stones</option>
+            </select>
+            <select id="filter-feature" class="form-select border border-gray-300 rounded-md p-2 focus:ring-green-500 focus:border-green-500">
+                <option value="">All Features</option>
+                <option value="air-purifying">Air Purifying</option>
+                <option value="low-maintenance">Low Maintenance</option>
+                <option value="pet-friendly">Pet Friendly</option>
+                <option value="fragrant">Fragrant</option>
+                <option value="edible">Edible</option>
+                <option value="drainage">Drainage</option>
+                <option value="organic">Organic</option>
+                <option value="protection">Protection</option>
+            </select>
+            <select id="filter-location" class="form-select border border-gray-300 rounded-md p-2 focus:ring-green-500 focus:border-green-500">
+                <option value="">All Locations</option>
+                <option value="indoor">Indoor</option>
+                <option value="outdoor">Outdoor</option>
+                <option value="balcony">Balcony</option>
+            </select>
+            <select id="filter-season" class="form-select border border-gray-300 rounded-md p-2 focus:ring-green-500 focus:border-green-500">
+                <option value="">All Seasons</option>
+                <option value="spring">Spring</option>
+                <option value="summer">Summer</option>
+                <option value="monsoon">Monsoon</option>
+                <option value="winter">Winter</option>
+            </select>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="font-semibold text-gray-700">Sort By:</span>
+            <select id="sort-by" class="form-select border border-gray-300 rounded-md p-2 focus:ring-green-500 focus:border-green-500">
+                <option value="default">Default</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A-Z</option>
+                <option value="name-desc">Name: Z-A</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        {% comment %}
+            We iterate over all products from site.data.products and then filter by collection in Liquid.
+            This ensures all relevant products are present in the HTML for JS to filter/sort.
+        {% endcomment %}
+        {% assign current_collection = page.collection %}
+        {% for product in site.data.products %}
+            {% if product.collection == current_collection %}
+                {% include product_card.html product=product %}
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <!-- No results message (initially hidden) -->
+    <div id="no-results" class="hidden text-center text-gray-600 text-xl mt-12 p-8 bg-gray-100 rounded-lg shadow-md">
+        <p>No products found matching your criteria. Please try adjusting your filters.</p>
+    </div>
+
+    <!-- Pagination (Placeholder - actual pagination would require a Jekyll plugin or more complex JS) -->
+    <div class="flex justify-center mt-12">
+        <nav class="flex space-x-2" aria-label="Pagination">
+            <a href="#" class="px-4 py-2 text-gray-500 bg-white rounded-md hover:bg-gray-100 transition duration-300">Previous</a>
+            <a href="#" class="px-4 py-2 text-green-600 bg-green-50 rounded-md hover:bg-green-100 transition duration-300">1</a>
+            <a href="#" class="px-4 py-2 text-gray-500 bg-white rounded-md hover:bg-gray-100 transition duration-300">2</a>
+            <a href="#" class="px-4 py-2 text-gray-500 bg-white rounded-md hover:bg-gray-100 transition duration-300">3</a>
+            <a href="#" class="px-4 py-2 text-gray-500 bg-white rounded-md hover:bg-gray-100 transition duration-300">Next</a>
+        </nav>
+    </div>
+</main>
+
+{% include footer.html %}

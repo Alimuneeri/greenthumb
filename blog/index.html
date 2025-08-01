@@ -1,0 +1,71 @@
+---
+layout: default
+title: Our Blog
+permalink: /blog/
+---
+
+{% include header.html %}
+
+<main class="container mx-auto px-4 py-16 md:py-24 max-w-5xl">
+    <h1 class="text-5xl font-extrabold text-center text-gray-900 mb-12">Our Latest Insights</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for post in site.posts %}
+        <div class="bg-white rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition duration-300">
+            {% if post.image %}
+            <!-- Ensure image path is correctly prefixed with site.baseurl -->
+            <!-- Debugging Tip: Right-click on the blank space in your browser, select "Inspect" or "Inspect Element". -->
+            <!-- Check the 'src' attribute of the <img> tag. Does it point to the correct URL? -->
+            <!-- Is the image file actually present at that exact URL when you try to open it directly in a new tab? -->
+            <img src="{{ site.baseurl | append: post.image }}" alt="{{ post.title }}" class="w-full h-56 object-cover">
+            {% else %}
+            <!-- Fallback placeholder image if no image is defined -->
+            <img src="https://placehold.co/600x400/D0F0C0/333333?text=Blog+Post" alt="{{ post.title }}" class="w-full h-56 object-cover">
+            {% endif %}
+            <div class="p-6">
+                <h3 class="text-2xl font-semibold text-gray-900 mb-3">{{ post.title }}</h3>
+                <p class="text-sm text-gray-600 mb-4">{{ post.date | date: "%B %d, %Y" }}</p>
+                <p class="text-gray-700 mb-4">{{ post.excerpt | truncatewords: 25 }}</p>
+                <a href="{{ site.baseurl }}{{ post.url }}" class="inline-block text-green-600 hover:underline font-medium">Read More <i class="fas fa-arrow-right text-sm ml-1"></i></a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination (Placeholder for static site) -->
+    {% if paginator %}
+    <div class="flex justify-center mt-12">
+        <nav class="flex space-x-2" aria-label="Pagination">
+            {% if paginator.previous_page %}
+                <a href="{{ paginator.previous_page_path | relative_url }}" class="px-4 py-2 text-gray-500 bg-white rounded-md hover:bg-gray-100 transition duration-300">Previous</a>
+            {% else %}
+                <span class="px-4 py-2 text-gray-300 bg-white rounded-md cursor-not-allowed">Previous</span>
+            {% endif %}
+
+            {% for page in (1..paginator.total_pages) %}
+                {% if page == paginator.page %}
+                    <span class="px-4 py-2 text-blue-600 bg-blue-50 rounded-md">
+                        {{ page }}
+                    </span>
+                {% elsif page == 1 %}
+                    <a href="{{ paginator.first_page_path | relative_url }}" class="px-4 py-2 text-gray-500 bg-white rounded-md hover:bg-gray-100 transition duration-300">
+                        {{ page }}
+                    </a>
+                {% else %}
+                    <a href="{{ paginator.per_page_path | relative_url | replace: ':num', page }}" class="px-4 py-2 text-gray-500 bg-white rounded-md hover:bg-gray-100 transition duration-300">
+                        {{ page }}
+                    </a>
+                {% endif %}
+            {% endfor %}
+
+            {% if paginator.next_page %}
+                <a href="{{ paginator.next_page_path | relative_url }}" class="px-4 py-2 text-gray-500 bg-white rounded-md hover:bg-gray-100 transition duration-300">Next</a>
+            {% else %}
+                <span class="px-4 py-2 text-gray-300 bg-white rounded-md cursor-not-allowed">Next</span>
+            {% endif %}
+        </nav>
+    </div>
+    {% endif %}
+</main>
+
+{% include footer.html %}

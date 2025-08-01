@@ -1,0 +1,153 @@
+# Site settings
+title: "GreenThumb Nursery"
+email: info@greenthumbnursery.com
+description: "Your one-stop shop for flowering plants, indoor & outdoor plants, seeds, planters, soil, and gardening accessories. Grow your green dreams with us!"
+baseurl: "" # the subpath of your site, e.g. /blog
+url: "" # the base hostname & protocol for your site, e.g. http://example.com
+
+# Social Media Usernames (adjust as needed)
+twitter_username: greenthumb_co
+instagram_username: greenthumb_nursery
+facebook_username: greenthumbnursery
+whatsapp_number: "+919876543210" # Example: India number with country code
+
+# Build settings
+markdown: kramdown
+# theme: minima # Commented out to prevent CSS conflicts with Tailwind
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap # Recommended for SEO
+
+# Define Collections for Products
+collections:
+  plants:
+    output: true
+    permalink: /plants/:name/
+  packs:
+    output: true
+    permalink: /packs/:name/
+  seeds:
+    output: true
+    permalink: /seeds/:name/
+  planters:
+    output: true
+    permalink: /planters/:name/
+  soil_fertilizer:
+    output: true
+    permalink: /soil-fertilizer/:name/
+  accessories:
+    output: true
+    permalink: /accessories/:name/
+
+# Navigation Categories (used in _includes/header.html)
+main_categories:
+  - title: "Top Packs"
+    url: "/packs/"
+    subcategories:
+      - title: "Beginner Packs"
+        url: "/packs/#beginner"
+      - title: "Flowering Packs"
+        url: "/packs/#flowering"
+  - title: "Plants by Feature"
+    url: "/plants/"
+    subcategories:
+      - title: "Air Purifying"
+        url: "/plants/?feature=air-purifying"
+      - title: "Low Maintenance"
+        url: "/plants/?feature=low-maintenance"
+      - title: "Pet Friendly"
+        url: "/plants/?feature=pet-friendly"
+  - title: "Plants by Type"
+    url: "/plants/"
+    subcategories:
+      - title: "Flowering Plants"
+        url: "/plants/?type=flowering"
+      - title: "Foliage Plants"
+        url: "/plants/?type=foliage"
+      - title: "Succulents"
+        url: "/plants/?type=succulents"
+  - title: "Plants by Location"
+    url: "/plants/"
+    subcategories:
+      - title: "Indoor Plants"
+        url: "/plants/?location=indoor"
+      - title: "Outdoor Plants"
+        url: "/plants/?location=outdoor"
+      - title: "Balcony Plants"
+        url: "/plants/?location=balcony"
+  - title: "Seeds"
+    url: "/seeds/"
+    subcategories:
+      - title: "Flower Seeds"
+        url: "/seeds/?type=flower"
+      - title: "Vegetable Seeds"
+        url: "/seeds/?type=vegetable"
+  - title: "Planters"
+    url: "/planters/"
+    subcategories:
+      - title: "Ceramic Planters"
+        url: "/planters/?type=ceramic"
+      - title: "Plastic Planters"
+        url: "/planters/?type=plastic"
+  - title: "Soil & Fertilizer"
+    url: "/soil-fertilizer/"
+    subcategories:
+      - title: "Potting Mix"
+        url: "/soil-fertilizer/?type=potting-mix"
+      - title: "Organic Fertilizer"
+        url: "/soil-fertilizer/?type=organic-fertilizer"
+  - title: "Accessories"
+    url: "/accessories/"
+    subcategories:
+      - title: "Gardening Tools"
+        url: "/accessories/?type=gardening-tools"
+      - title: "Pebbles & Stones"
+        url: "/accessories/?type=pebbles-stones"
+
+# Home Page Content Data (referenced from _data/ folder)
+# Updated to support multiple hero banners for carousel
+hero_banners:
+  - title: "Spring Blooms Are Here!"
+    subtitle: "Discover our vibrant collection of seasonal flowering plants."
+    cta_text: "Shop Now"
+    cta_link: "/plants/?feature=flowering"
+    image: "/assets/images/banners/spring-banner.jpg"
+  - title: "Transform Your Indoors"
+    subtitle: "Explore our curated selection of beautiful indoor plants."
+    cta_text: "Shop Indoor Plants"
+    cta_link: "/plants/?location=indoor"
+    image: "/assets/images/banners/indoor-plants-banner.jpg"
+  - title: "Grow Your Own Veggies!"
+    subtitle: "Fresh seeds and organic fertilizers for a bountiful harvest."
+    cta_text: "Shop Seeds & Soil"
+    cta_link: "/seeds/"
+    image: "/assets/images/banners/seeds-banner.jpg"
+
+quick_links:
+  title: "Trending Packs & Quick Links"
+  items:
+    - title: "Air Purifying Plants"
+      image: "/assets/images/quick-links/air-purifying.jpg"
+      link: "/plants/?feature=air-purifying"
+    - title: "Low Maintenance Plants"
+      image: "/assets/images/quick-links/low-maintenance.jpg"
+      link: "/plants/?feature=low-maintenance"
+    - title: "Flowering Plant Packs"
+      image: "/assets/images/quick-links/flowering-packs.jpg"
+      link: "/packs/?type=flowering"
+    - title: "Indoor Plant Essentials"
+      image: "/assets/images/quick-links/indoor-essentials.jpg"
+      link: "/accessories/?type=indoor-essentials"
+
+# Exclude from processing.
+exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/

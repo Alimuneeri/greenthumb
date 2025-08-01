@@ -1,0 +1,65 @@
+---
+layout: default
+---
+
+{% include header.html %}
+
+<main class="container mx-auto px-4 py-16 md:py-24">
+    <div class="flex flex-col lg:flex-row gap-12">
+        <!-- Product Images Gallery -->
+        <div class="lg:w-1/2">
+            <div class="main-image-container mb-4 rounded-lg shadow-lg overflow-hidden">
+                <img src="{{ page.images[0] | default: 'https://placehold.co/800x600/E0E0E0/333333?text=Product+Image' }}" alt="{{ page.title }}" class="w-full h-auto object-cover">
+            </div>
+            <div class="flex space-x-4 overflow-x-auto pb-2">
+                {% for image in page.images %}
+                <img src="{{ image }}" alt="{{ page.title }} thumbnail {{ forloop.index }}" class="w-24 h-24 object-cover rounded-md cursor-pointer border-2 border-transparent hover:border-green-500 transition duration-200" onclick="document.querySelector('.main-image-container img').src = this.src;">
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Product Details -->
+        <div class="lg:w-1/2 bg-white p-8 rounded-lg shadow-lg">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-3">{{ page.title }}</h1>
+            <p class="text-lg text-gray-600 italic mb-4">{{ page.scientific_name }}</p>
+
+            <div class="flex items-baseline mb-6">
+                <span class="text-4xl font-bold text-green-700 mr-3">₹{{ page.price }}</span>
+                {% if page.original_price %}
+                <span class="text-xl text-gray-500 line-through mr-3">₹{{ page.original_price }}</span>
+                <span class="text-lg font-semibold text-red-600">{{ page.offer }}% Off</span>
+                {% endif %}
+            </div>
+
+            <p class="text-gray-700 leading-relaxed mb-6">{{ page.description }}</p>
+
+            <!-- Direct to Flipkart Button -->
+            <a href="{{ page.external_link }}" target="_blank" rel="noopener noreferrer" class="w-full inline-block text-center bg-blue-600 text-white font-bold py-4 px-8 text-xl rounded-lg shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                Buy Now on Flipkart <i class="fas fa-external-link-alt ml-2"></i>
+            </a>
+
+            <!-- Plant Care Information -->
+            <div class="mt-10 bg-green-50 p-6 rounded-lg shadow-inner">
+                <h3 class="text-2xl font-semibold text-green-800 mb-4">Plant Care Info:</h3>
+                <ul class="list-disc list-inside text-gray-700 space-y-3">
+                    {% for care_point in page.care_info %}
+                    <li>{{ care_point }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Products Suggestions -->
+    <section class="mt-20">
+        <h2 class="text-3xl font-bold text-gray-900 text-center mb-10">You might also like...</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            <!-- Loop through some related products from _data/products.yml -->
+            {% for product in site.planters limit:4 %}
+                {% include product_card.html product=product %}
+            {% endfor %}
+        </div>
+    </section>
+</main>
+
+{% include footer.html %}

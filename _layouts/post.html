@@ -1,0 +1,65 @@
+---
+layout: default
+---
+
+{% include header.html %}
+
+<main class="container mx-auto px-4 py-16 md:py-24 max-w-4xl">
+    <article class="bg-white p-8 rounded-lg shadow-lg">
+        <header class="mb-8">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-4">{{ page.title }}</h1>
+            <div class="flex items-center text-gray-600 text-sm mb-4">
+                <span>By {{ page.author | default: "Green Thumb Team" }}</span>
+                <span class="mx-2">•</span>
+                <time datetime="{{ page.date | date_to_xmlschema }}">
+                    {{ page.date | date: "%B %d, %Y" }}
+                </time>
+                {% if page.categories %}
+                <span class="mx-2">•</span>
+                <div class="flex flex-wrap gap-2">
+                    {% for category in page.categories %}
+                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded-md text-xs font-medium">
+                        {{ category | replace: '-', ' ' | capitalize }}
+                    </span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% if page.excerpt %}
+            <p class="text-lg text-gray-700 italic">{{ page.excerpt }}</p>
+            {% endif %}
+        </header>
+        
+        <div class="prose lg:prose-xl mx-auto">
+            {{ content }}
+        </div>
+        
+        <footer class="mt-12 pt-8 border-t border-gray-200">
+            <div class="flex items-center justify-between">
+                <div class="text-sm text-gray-600">
+                    Published on {{ page.date | date: "%B %d, %Y" }}
+                </div>
+                <div class="flex gap-4">
+                    {% if page.previous.url %}
+                    <a href="{{ page.previous.url | relative_url }}" class="text-green-600 hover:text-green-700 text-sm font-medium">
+                        ← Previous Post
+                    </a>
+                    {% endif %}
+                    {% if page.next.url %}
+                    <a href="{{ page.next.url | relative_url }}" class="text-green-600 hover:text-green-700 text-sm font-medium">
+                        Next Post →
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </footer>
+    </article>
+    
+    <div class="mt-12 text-center">
+        <a href="/blog/" class="inline-flex items-center px-6 py-3 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition-colors">
+            ← Back to Blog
+        </a>
+    </div>
+</main>
+
+{% include footer.html %}

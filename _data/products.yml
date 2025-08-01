@@ -1,0 +1,149 @@
+- title: "Peace Lily"
+  scientific_name: "Spathiphyllum wallisii"
+  collection: "plants"
+  price: 499
+  original_price: 600
+  offer: 17
+  images:
+    - "/assets/images/products/peace-lily-1.jpg"
+    - "/assets/images/products/peace-lily-2.jpg"
+  description: "The Peace Lily is a popular indoor plant known for its beautiful white flowers and air-purifying qualities. It's low-maintenance and thrives in indirect light."
+  care_info:
+    - "Water: Keep soil consistently moist but not waterlogged. Water when the top inch of soil feels dry."
+    - "Light: Prefers medium to low indirect light. Avoid direct sunlight."
+    - "Humidity: Enjoys high humidity; mist regularly or place near a humidifier."
+    - "Soil: Well-draining potting mix."
+  external_link: "https://www.flipkart.com/peace-lily" # Example Flipkart link
+  featured: true
+  type: "flowering"
+  feature: "air-purifying"
+  location: "indoor"
+  season: "all"
+
+- title: "Snake Plant"
+  scientific_name: "Sansevieria trifasciata"
+  collection: "plants"
+  price: 349
+  original_price: 450
+  offer: 22
+  images:
+    - "/assets/images/products/snake-plant-1.jpg"
+    - "/assets/images/products/snake-plant-2.jpg"
+  description: "The Snake Plant is extremely hardy and low-maintenance, making it perfect for beginners. It's also an excellent air purifier."
+  care_info:
+    - "Water: Water sparingly, allowing soil to dry out completely between waterings. Overwatering can lead to root rot."
+    - "Light: Tolerates low light but thrives in medium to bright indirect light."
+    - "Humidity: Adapts to average household humidity."
+    - "Soil: Well-draining potting mix."
+  external_link: "https://www.flipkart.com/snake-plant"
+  featured: true
+  type: "foliage"
+  feature: "low-maintenance"
+  location: "indoor"
+  season: "all"
+
+- title: "Jade Plant"
+  scientific_name: "Crassula ovata"
+  collection: "plants"
+  price: 299
+  images:
+    - "/assets/images/products/jade-plant-1.jpg"
+  description: "The Jade Plant is a popular succulent known for its vibrant green leaves and symbolic association with good luck. It's easy to care for and can live for many years."
+  care_info:
+    - "Water: Water thoroughly when the soil is dry to the touch. Less water in winter."
+    - "Light: Needs at least 4 hours of direct sunlight per day. Bright indirect light is also acceptable."
+    - "Humidity: Prefers dry conditions."
+    - "Soil: Well-draining succulent or cactus mix."
+  external_link: "https://www.flipkart.com/jade-plant"
+  featured: false
+  type: "succulent"
+  feature: "low-maintenance"
+  location: "indoor"
+  season: "all"
+
+- title: "Rose Plant (Red)"
+  scientific_name: "Rosa 'Red'"
+  collection: "plants"
+  price: 599
+  images:
+    - "/assets/images/products/rose-plant-1.jpg"
+  description: "A classic red rose plant, perfect for adding beauty and fragrance to your garden or balcony. Requires regular care and sunlight."
+  care_info:
+    - "Water: Water deeply and regularly, especially during dry periods."
+    - "Light: Requires full sun (at least 6 hours of direct sunlight daily)."
+    - "Soil: Rich, well-draining soil with good organic matter."
+    - "Pruning: Prune regularly to encourage new growth and blooms."
+  external_link: "https://www.flipkart.com/red-rose-plant"
+  featured: true
+  type: "flowering"
+  feature: "fragrant"
+  location: "outdoor"
+  season: "spring"
+
+- title: "Basil Seeds (Pack of 100)"
+  scientific_name: "Ocimum basilicum"
+  collection: "seeds"
+  price: 99
+  images:
+    - "/assets/images/products/basil-seeds-1.jpg"
+  description: "Grow your own fresh basil with these high-quality seeds. Perfect for culinary use and adds a wonderful aroma to your garden."
+  care_info:
+    - "Sowing: Sow seeds indoors 6-8 weeks before last frost or directly outdoors after all danger of frost has passed."
+    - "Light: Full sun."
+    - "Water: Keep soil consistently moist."
+    - "Harvest: Harvest leaves regularly to encourage bushier growth."
+  external_link: "https://www.flipkart.com/basil-seeds"
+  featured: false
+  type: "herb"
+  feature: "edible"
+  location: "outdoor"
+  season: "summer"
+
+- title: "Terracotta Planter (Medium)"
+  collection: "planters"
+  price: 249
+  images:
+    - "/assets/images/products/terracotta-planter-1.jpg"
+  description: "A classic terracotta planter, ideal for a wide range of plants. Its porous nature helps prevent overwatering."
+  care_info:
+    - "Material: Terracotta"
+    - "Drainage: Features a drainage hole."
+    - "Usage: Suitable for indoor and outdoor use."
+  external_link: "https://www.flipkart.com/terracotta-planter"
+  featured: true
+  type: "ceramic"
+  feature: "drainage"
+  location: "all"
+  season: "all"
+
+- title: "Organic Potting Mix (5kg)"
+  collection: "soil_fertilizer"
+  price: 399
+  images:
+    - "/assets/images/products/potting-mix-1.jpg"
+  description: "Premium organic potting mix, enriched with essential nutrients for healthy plant growth. Ideal for all types of indoor and outdoor plants."
+  care_info:
+    - "Ingredients: Coco peat, vermicompost, perlite, neem cake."
+    - "Usage: Use for repotting, new plantings, or amending existing soil."
+  external_link: "https://www.flipkart.com/organic-potting-mix"
+  featured: false
+  type: "potting-mix"
+  feature: "organic"
+  location: "all"
+  season: "all"
+
+- title: "Gardening Gloves"
+  collection: "accessories"
+  price: 199
+  images:
+    - "/assets/images/products/gardening-gloves-1.jpg"
+  description: "Durable and comfortable gardening gloves, protecting your hands while you work in the garden. One size fits most."
+  care_info:
+    - "Material: Cotton blend with rubberized grip."
+    - "Care: Hand wash recommended."
+  external_link: "https://www.flipkart.com/gardening-gloves"
+  featured: false
+  type: "gardening-tools"
+  feature: "protection"
+  location: "all"
+  season: "all"

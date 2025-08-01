@@ -1,0 +1,108 @@
+---
+layout: default
+title: Search Results
+permalink: /search/
+---
+
+{% include header.html %}
+
+<main class="container mx-auto px-4 py-16 md:py-24">
+    <h1 class="text-5xl font-extrabold text-center text-gray-900 mb-12">Search Results for "<span id="search-query-display" class="text-green-700"></span>"</h1>
+
+    <div id="search-results-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        <!-- Search results will be rendered here by JavaScript -->
+    </div>
+
+    <div id="no-search-results" class="hidden text-center text-gray-600 text-xl mt-12 p-8 bg-gray-100 rounded-lg shadow-md">
+        <p>No products found matching your search query. Please try a different term.</p>
+    </div>
+</main>
+
+{% include footer.html %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchResultsGrid = document.getElementById('search-results-grid');
+    const noSearchResultsMessage = document.getElementById('no-search-results');
+    const searchQueryDisplay = document.getElementById('search-query-display');
+
+    // Get the search query from the URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const query = urlParams.get('q');
+
+    if (query) {
+        if (searchQueryDisplay) {
+            searchQueryDisplay.textContent = query;
+        }
+        performSearch(query);
+    } else {
+        // No query, show a message or redirect
+        if (searchQueryDisplay) {
+            searchQueryDisplay.textContent = '...';
+        }
+        noSearchResultsMessage.classList.remove('hidden');
+        noSearchResultsMessage.querySelector('p').textContent = 'Please enter a search query.';
+    }
+
+    function performSearch(query) {
+        const normalizedQuery = query.toLowerCase();
+        let resultsFound = 0;
+        searchResultsGrid.innerHTML = ''; // Clear previous results
+
+        // Access all products from the global data (assuming main.js makes it available)
+        // If window.allProducts is not available, you'd need to fetch site.data.products via AJAX
+        // or ensure it's embedded in the HTML (less efficient for large data).
+        // For now, let's assume allProducts is available globally from main.js.
+        const allProducts = window.allProductsData || []; // Fallback if not set
+
+        if (allProducts.length === 0) {
+            console.warn("No product data available for search. Ensure _data/products.yml is loaded and accessible.");
+            noSearchResultsMessage.classList.remove('hidden');
+            noSearchResultsMessage.querySelector('p').textContent = 'Product data not loaded for search. Please check console for errors.';
+            return;
+        }
+
+        allProducts.forEach(product => {
+            const title = product.title ? product.title.toLowerCase() : '';
+            const description = product.description ? product.description.toLowerCase() : '';
+            const scientificName = product.scientific_name ? product.scientific_name.toLowerCase() : '';
+
+            // Check if query matches title, description, or scientific name
+            if (title.includes(normalizedQuery) ||
+                description.includes(normalizedQuery) ||
+                scientificName.includes(normalizedQuery)) {
+
+                resultsFound++;
+                // Create a product card element (similar to _includes/product_card.html)
+                const productCardHtml = `
+                    <div class="product-card bg-white rounded-lg shadow-xl overflow-hidden transform hover:scale-105 transition duration-300 flex flex-col">
+                        <a href="${product.url}" class="block relative">
+                            <img src="${product.images[0] || '/assets/images/products/placeholder.jpg'}" alt="${product.title}" class="w-full h-56 object-cover">
+                            ${product.offer ? `<span class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">${product.offer}% OFF</span>` : ''}
+                        </a>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-grow">${product.title}</h3>
+                            <p class="text-sm text-gray-600 italic mb-3">${product.scientific_name || ''}</p>
+                            <div class="flex items-baseline mb-4">
+                                <span class="text-2xl font-bold text-green-700 mr-2">₹${product.price}</span>
+                                ${product.original_price ? `<span class="text-md text-gray-500 line-through">₹${product.original_price}</span>` : ''}
+                            </div>
+                            <a href="${product.external_link}" target="_blank" rel="noopener noreferrer" class="inline-block bg-blue-600 text-white py-2 px-5 text-sm font-medium rounded-md hover:bg-blue-700 transition duration-300 text-center">
+                                Buy on Flipkart <i class="fas fa-external-link-alt ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                searchResultsGrid.insertAdjacentHTML('beforeend', productCardHtml);
+            }
+        });
+
+        if (resultsFound > 0) {
+            noSearchResultsMessage.classList.add('hidden');
+        } else {
+            noSearchResultsMessage.classList.remove('hidden');
+            noSearchResultsMessage.querySelector('p').textContent = `No products found for "${query}".`;
+        }
+    }
+});
+</script>
